@@ -1,5 +1,10 @@
 # a2acompress
 
+[![CI](https://github.com/reh8n/a2acompress/actions/workflows/ci.yml/badge.svg)](https://github.com/reh8n/a2acompress/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+![Lossless](https://img.shields.io/badge/round%20trip-byte--exact-brightgreen.svg)
+
 **A compact, lossless wire format for agent-to-agent handoffs — cuts 36% of real
 `cl100k_base` tokens on held-out ToolBench trajectories, with every byte of
 overhead counted against it.**
@@ -172,6 +177,10 @@ and LZ-style splices, and charging itself for every byte of decode overhead.
 | Sessions never breaking even | 0 of 39 |
 | Stability on seeds 11/23/47 | −36.1% / −36.0% / −35.2% |
 | Round trip | byte-exact, every record |
+
+![Full held-out cost vs raw canonical JSON](release/charts/full_cost_breakdown.png)
+
+![Improvement cycles](release/charts/cycle_progress.png)
 
 Full detail: [release/optimization_report.md](release/optimization_report.md),
 every evaluated configuration in
