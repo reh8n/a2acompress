@@ -1,0 +1,12 @@
+{"task":"fx1","seq":0,"kind":"artifact","from":"planner","to":"builder","id":"m0","parent":"","refs":[],"body":{"key":"spec|with,separators","media":"json","content":"{\"a\":1,\"b\":[\"x;y\",\"z|w\"]}"}}
+{"task":"fx1","seq":1,"kind":"plan","from":"planner","to":"builder","id":"m1","parent":"m0","refs":["spec|with,separators"],"body":{"goal":"Handle every escape: backslash \\\\, pipe |, semicolon ;, caret ^, dollar $, tilde ~, comma ,","steps":["step with\nnewline","step with\ttab"],"constraints":[]}}
+{"task":"fx1","seq":2,"kind":"tool_call","from":"builder","to":"tools","id":"call-7","parent":"m1","refs":[],"body":{"tool":"grep","args":{"pattern":"^\\\\d+$","flags":["-n","-r"]},"call_id":"c1"}}
+{"task":"fx1","seq":3,"kind":"tool_result","from":"tools","to":"builder","id":"m3","parent":"call-7","refs":[],"body":{"call_id":"c1","status":"ok","output":"line1|col2;col3\nline2","error":""}}
+{"task":"fx1","seq":4,"kind":"error","from":"tools","to":"builder","id":"m4","parent":"","refs":[],"body":{"code":"tool_error","message":"unicode: café — naïve ✓ 中文","fatal":true}}
+{"task":"fx1","seq":5,"kind":"status","from":"builder","to":"planner","id":"m5","parent":"m4","refs":[],"body":{"state":"","note":""}}
+{"task":"fx1","seq":6,"kind":"review","from":"reviewer","to":"builder","id":"m6","parent":"m5","refs":["m3","spec|with,separators"],"body":{"verdict":"request_changes","findings":["$0 looks like a reference but is literal text","~~ looks like an escaped dictionary prefix"],"note":""}}
+{"task":"fx1","seq":7,"kind":"final","from":"builder","to":"planner","id":"m7","parent":"m6","refs":[],"body":{"answer":"","status":"ok"}}
+{"task":"fx2","seq":0,"kind":"message","from":"user","to":"agent","id":"m0","parent":"","refs":[],"body":{"text":"Handle every escape: backslash \\\\, pipe |, semicolon ;, caret ^, dollar $, tilde ~, comma ,"}}
+{"task":"fx2","seq":1,"kind":"message","from":"agent","to":"user","id":"m1","parent":"m0","refs":[],"body":{"text":"Handle every escape: backslash \\\\, pipe |, semicolon ;, caret ^, dollar $, tilde ~, comma ,","retry_count":2,"nested":{"deep":{"deeper":[true,false,null,1.5]}}}}
+{"task":"fx2","seq":2,"kind":"tool_result","from":"tools","to":"agent","id":"m2","parent":"","refs":[],"body":{"call_id":"","status":"ok","output":"","error":""}}
+{"task":"fx2","seq":3,"kind":"final","from":"agent","to":"user","id":"m3","parent":"m2","refs":[],"body":{"answer":"done","status":"ok"}}

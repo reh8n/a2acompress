@@ -1,0 +1,88 @@
+{
+  "tool": "a2acompress",
+  "tool_version": "1.0.0",
+  "protocol_version": "a2c/1",
+  "python": "3.13.5",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "encoding": "cl100k_base",
+  "seed": 7,
+  "adapter": "toolbench",
+  "source": "data/toolbench",
+  "task_limit": null,
+  "train_ratio": 0.8,
+  "corpus_fingerprint": "4cdec3131316a5d05c27112583fb12842ae56252b57a857b840b60f762e3e9c3",
+  "corpus": {
+    "name": "toolbench",
+    "tasks": 196,
+    "handoffs": 3013,
+    "handoffs_per_task": 15.37,
+    "kinds": {
+      "artifact": 196,
+      "error": 147,
+      "final": 393,
+      "message": 646,
+      "plan": 196,
+      "status": 196,
+      "tool_call": 619,
+      "tool_result": 620
+    },
+    "fingerprint": "4cdec3131316a5d0"
+  },
+  "train": {
+    "name": "toolbench:train",
+    "tasks": 157,
+    "handoffs": 2429,
+    "handoffs_per_task": 15.47,
+    "kinds": {
+      "artifact": 157,
+      "error": 118,
+      "final": 315,
+      "message": 534,
+      "plan": 157,
+      "status": 157,
+      "tool_call": 495,
+      "tool_result": 496
+    },
+    "fingerprint": "1c1c511ff797613c"
+  },
+  "holdout": {
+    "name": "toolbench:holdout",
+    "tasks": 39,
+    "handoffs": 584,
+    "handoffs_per_task": 14.97,
+    "kinds": {
+      "artifact": 39,
+      "error": 29,
+      "final": 78,
+      "message": 112,
+      "plan": 39,
+      "status": 39,
+      "tool_call": 124,
+      "tool_result": 124
+    },
+    "fingerprint": "dbd836ac7382f5f2"
+  },
+  "search_space": {
+    "ngram_lengths": [
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "min_frequencies": [
+      2,
+      3,
+      5
+    ],
+    "vocabulary_budgets": [
+      0,
+      100,
+      500,
+      1000,
+      5000,
+      10000
+    ]
+  },
+  "created_utc": "2026-08-12T20:35:27Z"
+}

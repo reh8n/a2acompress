@@ -1,0 +1,26 @@
+# Downloaded public datasets stay out of Git.
+data/
+!data/.gitkeep
+
+# Derived corpora may contain dataset text, so they stay out of Git too.
+# `release/` is deliberately NOT ignored: the published run is a deliverable.
+work/
+*.jsonl
+!tests/fixtures/*.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

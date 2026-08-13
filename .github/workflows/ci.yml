@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Unit tests and lossless round-trip fixtures
+        run: python -m pytest tests -q
+
+      - name: Lossless round trip over the committed fixtures via the CLI
+        run: |
+          a2acompress verify --records tests/fixtures/adversarial_records.jsonl
+
+      - name: Small synthetic benchmark
+        run: |
+          a2acompress normalize --adapter synthetic --limit 40 --output work/synthetic.jsonl
+          a2acompress verify --records work/synthetic.jsonl
+          a2acompress benchmark \
+            --adapter synthetic --limit 40 \
+            --ngrams 4,8 --frequencies 2,3 --budgets 0,100,500 \
+            --output work/benchmark.json
+
+      - name: Bounded optimization loop and release folder
+        run: |
+          a2acompress optimize \
+            --adapter synthetic --limit 40 \
+            --ngrams 4,8 --frequencies 2,3 --budgets 0,100,500 \
+            --max-cycles 3 \
+            --output work/release
+
+      - name: Verify the generated reports
+        run: python scripts/check_release.py work/release
+
+      - name: Upload the generated release
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-release-py${{ matrix.python-version }}
+          path: work/release

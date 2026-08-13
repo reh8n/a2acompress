@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2acompress"
+version = "1.0.0"
+description = "Lossless agent-to-agent protocol compression, measured in actual cl100k_base tokens"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["agents", "a2a", "tokens", "compression", "tiktoken", "protocol"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "tiktoken>=0.5",
+]
+
+[project.optional-dependencies]
+charts = ["matplotlib>=3.5"]
+dev = ["matplotlib>=3.5", "pytest>=7"]
+
+[project.scripts]
+a2acompress = "a2acompress.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["a2acompress*"]
+
+[tool.setuptools.package-data]
+a2acompress = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
